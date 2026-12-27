@@ -5,17 +5,15 @@ class Solution(object):
         :rtype: int
         """
 
+        l = 0
+        h = len(nums)-1
 
-        lo = 0
-        hi = len(nums)-1
+        while l<h:
+            m = (l+h)//2
 
-        while lo<hi:
-
-            mid = (lo+hi)//2
-
-            if nums[mid]>nums[hi]:
-                lo = mid+1
+            if nums[m]>nums[h]:
+                l = m+1
             else:
-                hi = mid
-
-        return nums[lo]
+                h = m
+            
+        return nums[l]

@@ -8,12 +8,12 @@ class Solution(object):
         l = 0
         h = len(nums)-1
 
-        while l<h:
+        while l<=h:
             m = (l+h)//2
 
             if nums[m]>nums[h]:
                 l = m+1
-            else:
+            elif nums[m]<nums[h]:
                 h = m
-            
-        return nums[l]
+            else:
+                return nums[m]
